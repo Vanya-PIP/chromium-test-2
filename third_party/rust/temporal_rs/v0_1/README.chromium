@@ -1,0 +1,11 @@
+Name: temporal_rs
+URL: https://crates.io/crates/temporal_rs
+Version: 0.1.1
+Revision: 65fdcc39211848b3604f258d6b23a029f46e15e4
+Update Mechanism: Manual (https://crbug.com/449898466)
+License: Apache-2.0
+License File: //third_party/rust/chromium_crates_io/vendor/temporal_rs-v0_1/LICENSE-Apache
+Shipped: yes
+Security Critical: yes
+
+Description: Temporal in Rust is an implementation of the TC39 Temporal Builtin Proposal in Rust.

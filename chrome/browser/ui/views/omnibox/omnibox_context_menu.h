@@ -1,0 +1,45 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef CHROME_BROWSER_UI_VIEWS_OMNIBOX_OMNIBOX_CONTEXT_MENU_H_
+#define CHROME_BROWSER_UI_VIEWS_OMNIBOX_OMNIBOX_CONTEXT_MENU_H_
+
+#include "base/memory/raw_ptr.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/omnibox/omnibox_context_menu_controller.h"
+#include "chrome/browser/ui/webui/top_chrome/top_chrome_web_ui_controller.h"
+#include "ui/views/controls/menu/menu_delegate.h"
+
+namespace views {
+class MenuItemView;
+class MenuRunner;
+class Widget;
+}  // namespace views
+
+class OmniboxContextMenu : public views::MenuDelegate {
+ public:
+  explicit OmniboxContextMenu(views::Widget* parent_widget,
+                              BrowserWindowInterface* browser_window_interface);
+
+  ~OmniboxContextMenu() override;
+
+  views::MenuItemView* menu() const { return menu_; }
+
+  // Shows the context menu at the specified point.
+  void RunMenuAt(const gfx::Point& point,
+                 ui::mojom::MenuSourceType source_type);
+
+  void ExecuteCommand(int command_id, int event_flags) override;
+
+ private:
+  const raw_ptr<views::Widget> parent_widget_;
+  std::unique_ptr<OmniboxContextMenuController> controller_;
+
+  // Responsible for running the menu.
+  std::unique_ptr<views::MenuRunner> menu_runner_;
+  // The menu itself. This is owned by `menu_runner_`.
+  raw_ptr<views::MenuItemView> menu_;
+};
+
+#endif  // CHROME_BROWSER_UI_VIEWS_OMNIBOX_OMNIBOX_CONTEXT_MENU_H_
